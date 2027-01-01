@@ -1,0 +1,6 @@
+{
+  "name": "Zillennial Coffee Cafe",
+  "description": "Zillennial Coffee Cafe, Lucknow — hand-crafted coffee, all-day food and a warm space to sip, relax and create memorable moments. Two locations: BBD University & Jankipuram Extension.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

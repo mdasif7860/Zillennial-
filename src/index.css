@@ -1,0 +1,259 @@
+@import "tailwindcss";
+
+@theme {
+  --color-espresso: #28130b;
+  --color-espresso-deep: #140905;
+  --color-espresso-night: #0c0a0d;
+  --color-espresso-soft: #3d2116;
+  --color-roast: #5a3424;
+  --color-cream: #f6efe4;
+  --color-cream-soft: #fbf7f1;
+  --color-parchment: #ebe0cf;
+  --color-caramel: #c4894d;
+  --color-caramel-dark: #9c652f;
+  --color-caramel-light: #e0b583;
+  --color-leaf: #476242;
+  --color-leaf-dark: #334830;
+  --color-leaf-light: #7c9d75;
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-espresso-deep);
+    color: var(--color-cream);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: var(--color-espresso-deep);
+  }
+
+  /* Lenis recommended rules */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  /* Crisp, instant brand-matched pointer (Tailwind v4 defaults buttons to arrow) */
+  button:not(:disabled),
+  [role="button"],
+  [role="tab"],
+  select,
+  a[href] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  input[type="text"],
+  input[type="tel"],
+  input[type="email"],
+  textarea {
+    cursor: text;
+  }
+
+  /* Hardware-accelerated caramel/espresso arrow cursor on desktop (zero JS, zero lag) */
+  @media (hover: hover) and (pointer: fine) {
+    html {
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'%3E%3Cpath d='M3 2.5L17.5 11.2L10.8 12.6L8.2 19L3 2.5Z' fill='%23C4894D' stroke='%23140905' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2, auto;
+    }
+  }
+}
+
+/* Subtle film grain texture for cinema-grade warmth (no external asset) */
+.cinema-grain {
+  background-image: radial-gradient(rgba(246, 239, 228, 0.04) 1px, transparent 0);
+  background-size: 6px 6px;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .cinema-grain {
+    display: none;
+  }
+}
+
+/* Clean native hand pointer on interactive controls + caramel arrow cursor above */
+
+@layer components {
+  /* Liquid sheen on magnetic buttons */
+  .btn-sheen {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-sheen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      115deg,
+      transparent 28%,
+      rgba(255, 255, 255, 0.22) 50%,
+      transparent 72%
+    );
+    transform: translateX(-115%);
+    transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+  }
+
+  .btn-sheen:hover::after {
+    transform: translateX(115%);
+  }
+
+  /* Clean underline sweep on links */
+  .link-sweep {
+    position: relative;
+  }
+
+  .link-sweep::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 1px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .link-sweep:hover::after,
+  .link-sweep:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  /* Silky smooth editorial hover sweep for Follow / Order channel cards */
+  .connect-card {
+    position: relative;
+    overflow: hidden;
+    transition:
+      transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 360ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 360ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .connect-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translate3d(-101%, 0, 0);
+    transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .connect-card:hover::before,
+  .connect-card:focus-visible::before {
+    transform: translate3d(0, 0, 0);
+  }
+
+  .connect-card--ig::before {
+    background: linear-gradient(
+      110deg,
+      rgba(196, 137, 77, 0.26) 0%,
+      rgba(181, 84, 100, 0.2) 55%,
+      rgba(196, 137, 77, 0.06) 100%
+    );
+  }
+
+  .connect-card--fb::before {
+    background: linear-gradient(
+      110deg,
+      rgba(82, 118, 168, 0.26) 0%,
+      rgba(196, 137, 77, 0.16) 60%,
+      rgba(82, 118, 168, 0.05) 100%
+    );
+  }
+
+  .connect-card--zomato::before {
+    background: linear-gradient(
+      110deg,
+      #c4894d 0%,
+      #e0b583 55%,
+      #d6a168 100%
+    );
+  }
+}
+
+/* Subtle floating bob for Hero emblem */
+@keyframes emblemFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+.emblem-float {
+  animation: emblemFloat 6.4s ease-in-out infinite;
+}
+
+/* Gentle scroll arrow drift */
+@keyframes cuePulse {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate3d(0, 7px, 0);
+    opacity: 1;
+  }
+}
+
+.scroll-cue-drift {
+  animation: cuePulse 2.4s ease-in-out infinite;
+}
+
+/* Hide scrollbars cleanly */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Full reduced-motion respect */
+@media (prefers-reduced-motion: reduce) {
+  .emblem-float,
+  .scroll-cue-drift {
+    animation: none !important;
+  }
+
+  .btn-sheen::after {
+    display: none;
+  }
+}
