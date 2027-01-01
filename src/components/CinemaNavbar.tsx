@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { ASSETS } from '../data/cafeData';
+import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 import MagneticButton from './MagneticButton';
+import PWAInstallButton from './PWAInstallButton';
 
 const NAV_LINKS = [
   { href: '#bestsellers', label: 'Best Sellers' },
@@ -15,6 +17,8 @@ const NAV_LINKS = [
 export default function CinemaNavbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  useBodyScrollLock(mobileOpen);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -76,8 +80,12 @@ export default function CinemaNavbar() {
             ))}
           </nav>
 
-          {/* Zone 3: Single magnetic primary CTA (desktop/tablet) + mobile menu trigger */}
-          <div className="flex shrink-0 items-center gap-3">
+          {/* Zone 3: Install App pill + single magnetic primary CTA (desktop/tablet) + mobile menu trigger */}
+          <div className="flex shrink-0 items-center gap-2.5">
+            <div className="hidden xl:block">
+              <PWAInstallButton variant="navbar" />
+            </div>
+
             <div className="hidden sm:block">
               <MagneticButton
                 href="#visit"
@@ -104,13 +112,15 @@ export default function CinemaNavbar() {
       <div
         aria-hidden="true"
         onClick={() => setMobileOpen(false)}
-        className={`fixed inset-0 z-40 bg-[#0C0A0D]/75 backdrop-blur-sm transition-opacity duration-300 lg:hidden ${
+        className={`fixed inset-0 z-[60] touch-none bg-[#0C0A0D]/75 backdrop-blur-sm transition-opacity duration-300 lg:hidden ${
           mobileOpen ? 'opacity-100' : 'pointer-events-none opacity-0'
         }`}
       />
       <aside
         aria-label="Mobile menu"
-        className={`fixed top-0 right-0 z-50 flex h-full w-[78vw] max-w-xs flex-col justify-between border-l border-[#F6EFE4]/12 bg-[#160A06] p-6 text-[#F6EFE4] transition-transform duration-300 lg:hidden ${
+        data-lenis-prevent
+        onWheel={(e) => e.stopPropagation()}
+        className={`fixed top-0 right-0 z-[70] flex h-dvh w-[78vw] max-w-xs flex-col justify-between gap-6 overflow-y-auto overscroll-contain touch-pan-y border-l border-[#F6EFE4]/12 bg-[#160A06] p-6 text-[#F6EFE4] transition-transform duration-300 lg:hidden ${
           mobileOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
       >
@@ -143,13 +153,16 @@ export default function CinemaNavbar() {
           </nav>
         </div>
 
-        <a
-          href="#visit"
-          onClick={() => setMobileOpen(false)}
-          className="btn-sheen flex w-full items-center justify-center rounded-full bg-[#C4894D] px-5 py-3 text-xs font-semibold tracking-[0.12em] text-[#140905] uppercase"
-        >
-          Reserve a Table
-        </a>
+        <div className="space-y-2.5">
+          <PWAInstallButton variant="drawer" onAction={() => setMobileOpen(false)} />
+          <a
+            href="#visit"
+            onClick={() => setMobileOpen(false)}
+            className="btn-sheen flex w-full items-center justify-center rounded-full bg-[#C4894D] px-5 py-3 text-xs font-semibold tracking-[0.12em] text-[#140905] uppercase"
+          >
+            Reserve a Table
+          </a>
+        </div>
       </aside>
     </>
   );

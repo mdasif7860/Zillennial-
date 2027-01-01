@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { GALLERY_PHOTOS } from '../data/cafeData';
+import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -93,10 +94,11 @@ export default function GalleryScatter3D() {
     return () => ctx.revert();
   }, []);
 
+  useBodyScrollLock(lightboxIdx !== null);
+
   // Keyboard lightbox navigation
   useEffect(() => {
     if (lightboxIdx === null) return;
-    document.body.style.overflow = 'hidden';
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setLightboxIdx(null);
       if (e.key === 'ArrowRight') {
@@ -110,7 +112,6 @@ export default function GalleryScatter3D() {
     };
     window.addEventListener('keydown', onKey);
     return () => {
-      document.body.style.overflow = '';
       window.removeEventListener('keydown', onKey);
     };
   }, [lightboxIdx]);
@@ -193,7 +194,7 @@ export default function GalleryScatter3D() {
           data-lenis-prevent
           onClick={() => setLightboxIdx(null)}
           onWheel={(e) => e.stopPropagation()}
-          className="fixed inset-0 z-[110] flex items-center justify-center overscroll-contain bg-[#0C0705]/94 p-4 backdrop-blur-md sm:p-8"
+          className="fixed inset-0 z-[110] flex touch-none items-center justify-center overscroll-contain bg-[#0C0705]/94 p-4 backdrop-blur-md sm:p-8"
         >
           <button
             type="button"

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { LocateFixed, Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
 import { BRANCHES, CONTACT } from '../data/cafeData';
+import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 import { useCafeStatus } from '../hooks/useCafeStatus';
 
 export interface OrderCartItem {
@@ -132,16 +133,16 @@ export default function MenuOrderCart({
   const advanceAmount = Math.ceil(grandTotal / 2);
   const balanceAmount = grandTotal - advanceAmount;
 
-  // Close drawer cleanly on Escape and lock body scroll while open
+  useBodyScrollLock(open);
+
+  // Close drawer cleanly on Escape
   useEffect(() => {
     if (!open) return;
-    document.body.style.overflow = 'hidden';
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setOpen(false);
     };
     window.addEventListener('keydown', onKey);
     return () => {
-      document.body.style.overflow = '';
       window.removeEventListener('keydown', onKey);
     };
   }, [open]);
@@ -285,13 +286,19 @@ export default function MenuOrderCart({
           aria-modal="true"
           aria-label="Your WhatsApp order"
           data-lenis-prevent
-          onClick={() => setOpen(false)}
           onWheel={(e) => e.stopPropagation()}
-          className="fixed inset-0 z-[105] flex items-end justify-center overscroll-contain bg-[#0C0705]/72 sm:items-center sm:p-6"
+          className="fixed inset-0 z-[105] flex items-end justify-center sm:items-center sm:p-6"
         >
+          {/* Separate backdrop so touch drags outside never scroll the page behind */}
+          <div
+            aria-hidden="true"
+            onClick={() => setOpen(false)}
+            className="absolute inset-0 touch-none bg-[#0C0705]/72"
+          />
+
           <div
             onClick={(e) => e.stopPropagation()}
-            className="flex max-h-[90svh] w-full max-w-lg flex-col overflow-hidden rounded-t-3xl border border-[#28130B]/15 bg-[#FBF7F1] text-[#28130B] shadow-2xl sm:rounded-3xl"
+            className="relative z-10 flex max-h-[90svh] w-full max-w-lg flex-col overflow-hidden rounded-t-3xl border border-[#28130B]/15 bg-[#FBF7F1] text-[#28130B] shadow-2xl sm:rounded-3xl"
           >
             {/* Header */}
             <div className="flex items-center justify-between gap-3 border-b border-[#28130B]/12 px-5 py-4 sm:px-6">
@@ -328,7 +335,7 @@ export default function MenuOrderCart({
             <div
               data-lenis-prevent
               onWheel={(e) => e.stopPropagation()}
-              className="flex-1 overflow-y-auto overscroll-contain px-5 py-4 sm:px-6"
+              className="flex-1 overflow-y-auto overscroll-contain touch-pan-y px-5 py-4 sm:px-6"
             >
               <ul className="divide-y divide-[#28130B]/10">
                 {items.map((item) => (

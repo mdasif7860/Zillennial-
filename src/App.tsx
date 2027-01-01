@@ -19,6 +19,7 @@ import DualRowReviews from './components/DualRowReviews';
 import VisitSection from './components/VisitSection';
 import FindUsSection from './components/FindUsSection';
 import CoffeeFillFooter from './components/CoffeeFillFooter';
+import OfflineIndicator from './components/OfflineIndicator';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -115,6 +116,8 @@ export default function App() {
 
       {/* Connect, QR codes, floating WhatsApp & 9. Coffee-fill oversized Footer */}
       <CoffeeFillFooter />
+
+      <OfflineIndicator />
     </div>
   );
 }

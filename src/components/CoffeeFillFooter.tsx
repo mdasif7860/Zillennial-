@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ASSETS, CONTACT } from '../data/cafeData';
+import PWAInstallButton from './PWAInstallButton';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -205,6 +206,9 @@ export default function CoffeeFillFooter() {
                     ↗
                   </span>
                 </a>
+
+                {/* Install App / Add to Home Screen */}
+                <PWAInstallButton variant="card" />
               </div>
             </div>
 
@@ -416,16 +420,33 @@ export default function CoffeeFillFooter() {
           <div className="mt-4 flex flex-col items-start justify-between gap-3 border-t border-[#F6EFE4]/10 pt-6 pb-16 text-xs text-[#F6EFE4]/60 sm:flex-row sm:items-center sm:pr-20 sm:pb-0">
             <span>© {year} Zillennial Coffee Cafe. All rights reserved.</span>
             <div className="flex flex-wrap items-center gap-4">
-              <span>
-                Designed &amp; developed by{' '}
-                <b className="font-semibold text-[#F6EFE4]/85">Aditi Verma</b> ·{' '}
-                <a
-                  href="mailto:aditi.executes@gmail.com"
-                  className="underline decoration-[#C4894D]/60 underline-offset-4 transition-colors hover:text-[#E0B583]"
+              <a
+                href="mailto:asifmd809064@gmail.com"
+                title="Email Md Asif (asifmd809064@gmail.com)"
+                aria-label="Crafted by Md Asif — send email to asifmd809064@gmail.com"
+                className="btn-sheen group inline-flex items-center gap-2.5 rounded-full border border-[#E0B583]/28 bg-[#1E0E09] px-3.5 py-1.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#E0B583]/70 hover:shadow-[0_10px_28px_-14px_rgba(196,137,77,0.5)]"
+              >
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-1.5 rounded-full bg-[#C4894D] transition-colors duration-300 group-hover:bg-[#E0B583]"
+                />
+                <span className="text-[9px] font-semibold tracking-[0.2em] text-[#E0B583]/75 uppercase">
+                  Crafted by
+                </span>
+                <span className="font-serif text-[16px] leading-none font-medium italic text-[#F6EFE4] transition-colors duration-300 group-hover:text-[#E0B583]">
+                  Md Asif
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="h-3 w-px bg-[#E0B583]/25 transition-colors duration-300 group-hover:bg-[#E0B583]/50"
+                />
+                <span
+                  aria-hidden="true"
+                  className="text-[11px] leading-none text-[#E0B583]/85 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#E0B583]"
                 >
-                  aditi.executes@gmail.com
-                </a>
-              </span>
+                  ↗
+                </span>
+              </a>
               <button
                 type="button"
                 onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
