@@ -6,16 +6,16 @@ export interface CafeStatus {
   shortLabel: string;
 }
 
-const IST_HOUR_FORMATTER = new Intl.DateTimeFormat('en-IN', {
-  timeZone: 'Asia/Kolkata',
-  hour: '2-digit',
-  hour12: false,
-});
+const IST_OFFSET_MS = 330 * 60 * 1000; // UTC + 5:30 (Asia/Kolkata, no DST)
+const OPEN_MINUTES = 10 * 60; // 10:00 AM
+const CLOSE_MINUTES = 22 * 60; // 10:00 PM
 
 export function getCafeStatus(): CafeStatus {
-  const hourStr = IST_HOUR_FORMATTER.format(new Date());
-  const hour = Number(hourStr) % 24;
-  const isOpen = hour >= 10 && hour < 22;
+  // Exact UTC+5:30 calculation — avoids browser/locale Intl.DateTimeFormat quirks
+  const ist = new Date(Date.now() + IST_OFFSET_MS);
+  const minutesSinceMidnight = ist.getUTCHours() * 60 + ist.getUTCMinutes();
+  const isOpen =
+    minutesSinceMidnight >= OPEN_MINUTES && minutesSinceMidnight < CLOSE_MINUTES;
 
   return isOpen
     ? {
@@ -34,13 +34,29 @@ export function useCafeStatus(): CafeStatus {
   const [status, setStatus] = useState<CafeStatus>(getCafeStatus);
 
   useEffect(() => {
-    const id = window.setInterval(() => {
+    const sync = () => {
       setStatus((prev) => {
         const next = getCafeStatus();
         return prev.isOpen === next.isOpen ? prev : next;
       });
-    }, 60_000);
-    return () => window.clearInterval(id);
+    };
+
+    const onVisibility = () => {
+      if (document.visibilityState === 'visible') sync();
+    };
+
+    sync();
+    const id = window.setInterval(sync, 30_000);
+    document.addEventListener('visibilitychange', onVisibility);
+    window.addEventListener('focus', sync);
+    window.addEventListener('pageshow', sync);
+
+    return () => {
+      window.clearInterval(id);
+      document.removeEventListener('visibilitychange', onVisibility);
+      window.removeEventListener('focus', sync);
+      window.removeEventListener('pageshow', sync);
+    };
   }, []);
 
   return status;
