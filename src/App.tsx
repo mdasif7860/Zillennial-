@@ -18,6 +18,7 @@ import GalleryScatter3D from './components/GalleryScatter3D';
 import DualRowReviews from './components/DualRowReviews';
 import VisitSection from './components/VisitSection';
 import FindUsSection from './components/FindUsSection';
+import FaqSection from './components/FaqSection';
 import CoffeeFillFooter from './components/CoffeeFillFooter';
 import OfflineIndicator from './components/OfflineIndicator';
 
@@ -112,6 +113,9 @@ export default function App() {
 
         {/* Find Us Google Maps embed, both branches, hours & contact */}
         <FindUsSection />
+
+        {/* Frequently Asked Questions */}
+        <FaqSection />
       </main>
 
       {/* Connect, QR codes, floating WhatsApp & 9. Coffee-fill oversized Footer */}

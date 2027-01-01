@@ -12,6 +12,30 @@ function rupee(n: number | null | undefined): string {
   return n == null ? '—' : `₹${n}`;
 }
 
+const FEATURED_COMBOS = [
+  {
+    tag: 'Study Fuel',
+    title: 'Cappuccino + Cheese Garlic Bread',
+    note: 'Solo study favourite near BBD University',
+    price: 149,
+    regularPrice: 158,
+  },
+  {
+    tag: 'Most Popular',
+    title: 'Classic Froth Coffee + Burger + Fries',
+    note: 'Cold coffee with ice cream + burger + fries',
+    price: 249,
+    regularPrice: 297,
+  },
+  {
+    tag: 'Hangout Box',
+    title: 'Mocktail + Margherita + Choco Lava Cake',
+    note: 'Refreshing mocktail, thin-crust pizza & warm cake',
+    price: 299,
+    regularPrice: 317,
+  },
+];
+
 interface VariantAddControlProps {
   label: string;
   price: number;
@@ -244,6 +268,100 @@ export default function PrintedMenu() {
             to build a quick WhatsApp order (delivery available within 5 km).
           </p>
         </div>
+
+        {/* Student & Squad Combos — real Combo Deal prices with one-tap WhatsApp bag add */}
+        {!isFiltering && (
+          <div className="pm-reveal mt-10">
+            <div className="mb-3.5 flex flex-wrap items-baseline justify-between gap-2">
+              <p className="text-[11px] font-semibold tracking-[0.2em] text-[#476242] uppercase">
+                Student &amp; Squad Combos · BBD &amp; Jankipuram
+              </p>
+              <p className="text-xs text-[#5A3424]">
+                Save more with our café combos — tap once to add to your bag
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 gap-3.5 md:grid-cols-3">
+              {FEATURED_COMBOS.map((combo) => {
+                const key = `${combo.title}__single`;
+                const qty = getQty(key);
+                const savings = combo.regularPrice - combo.price;
+                return (
+                  <article
+                    key={combo.title}
+                    className={`flex flex-col justify-between gap-4 rounded-2xl border p-5 transition-colors ${
+                      qty > 0
+                        ? 'border-[#334830]/60 bg-[#FBF7F1] shadow-[0_14px_34px_-24px_rgba(51,72,48,0.45)]'
+                        : 'border-[#28130B]/14 bg-[#FBF7F1]/90 shadow-[0_14px_34px_-26px_rgba(40,19,11,0.3)] hover:border-[#C4894D]/70'
+                    }`}
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[10px] font-semibold tracking-[0.16em] text-[#9C652F] uppercase">
+                          {combo.tag}
+                        </span>
+                        <span className="rounded-full bg-[#476242]/12 px-2.5 py-0.5 text-[10px] font-bold tracking-[0.04em] text-[#334830]">
+                          Save ₹{savings}
+                        </span>
+                      </div>
+                      <h3 className="mt-2 font-serif text-[21px] leading-snug font-semibold text-[#28130B]">
+                        {combo.title}
+                      </h3>
+                      <p className="mt-1 text-xs leading-relaxed text-[#5A3424]">
+                        {combo.note}
+                      </p>
+                    </div>
+
+                    <div className="flex items-center justify-between gap-3 border-t border-[#28130B]/10 pt-3.5">
+                      <div className="flex items-baseline gap-2 tabular-nums">
+                        <span className="font-serif text-2xl leading-none font-semibold text-[#28130B]">
+                          ₹{combo.price}
+                        </span>
+                        <span className="text-xs text-[#5A3424]/70 line-through">
+                          ₹{combo.regularPrice}
+                        </span>
+                      </div>
+
+                      {qty === 0 ? (
+                        <button
+                          type="button"
+                          aria-label={`Add combo ${combo.title} to order`}
+                          onClick={() => addItem(key, combo.title, combo.price)}
+                          className="inline-flex h-8 cursor-pointer items-center justify-center gap-1 rounded-md border border-[#C4894D] bg-[#C4894D]/16 px-3 text-[10px] font-bold tracking-[0.1em] text-[#28130B] uppercase transition-colors hover:bg-[#C4894D] hover:text-[#140905] active:bg-[#9C652F] active:text-[#F6EFE4]"
+                        >
+                          <span>Add Combo</span>
+                          <Plus className="h-3 w-3" />
+                        </button>
+                      ) : (
+                        <div className="inline-flex h-8 items-center overflow-hidden rounded-md bg-[#334830] text-[#F6EFE4] shadow-sm">
+                          <button
+                            type="button"
+                            aria-label={`Remove one ${combo.title}`}
+                            onClick={() => changeQty(key, -1)}
+                            className="inline-flex h-full w-8 cursor-pointer items-center justify-center transition-colors hover:bg-[#476242]"
+                          >
+                            <Minus className="h-3 w-3" />
+                          </button>
+                          <span className="min-w-[1.5rem] text-center text-[11px] font-bold tabular-nums">
+                            {qty}
+                          </span>
+                          <button
+                            type="button"
+                            aria-label={`Add one more ${combo.title}`}
+                            onClick={() => changeQty(key, 1)}
+                            className="inline-flex h-full w-8 cursor-pointer items-center justify-center transition-colors hover:bg-[#476242]"
+                          >
+                            <Plus className="h-3 w-3" />
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        )}
 
         {/* Lightweight search & ★ Popular filter bar */}
         <div className="pm-reveal mx-auto mt-8 flex max-w-xl flex-wrap items-center justify-center gap-2.5 sm:flex-nowrap">

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type MutableRefObject } from 'react';
-import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
-import { REVIEWS } from '../data/cafeData';
+import { ArrowUpRight, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
+import { BRANCHES, REVIEWS } from '../data/cafeData';
 
 const RESUME_DELAY_MS = 1600;
 
@@ -347,6 +347,48 @@ export default function DualRowReviews() {
           groupRef={rowBGroup}
           resumeAtRef={rowBResume}
         />
+      </div>
+
+      {/* One-Tap Google Review Boost */}
+      <div className="mx-auto mt-12 max-w-[1440px] px-5 sm:px-8 lg:px-12">
+        <div className="flex flex-col items-start justify-between gap-5 rounded-2xl border border-[#28130B]/14 bg-[#FBF7F1] p-6 shadow-[0_14px_38px_-28px_rgba(40,19,11,0.3)] sm:p-7 lg:flex-row lg:items-center">
+          <div className="max-w-xl">
+            <div
+              aria-hidden="true"
+              className="text-xs tracking-[0.22em] text-[#C4894D]"
+            >
+              ★★★★★
+            </div>
+            <h3 className="mt-1.5 font-serif text-2xl leading-tight font-medium text-[#28130B] sm:text-[28px]">
+              Loved your visit? Rate us on Google
+            </h3>
+            <p className="mt-1 text-xs leading-relaxed text-[#5A3424] sm:text-sm">
+              Takes 10 seconds — helps more Lucknow coffee lovers discover your
+              neighbourhood spot.
+            </p>
+          </div>
+
+          <div className="flex w-full flex-wrap gap-2.5 sm:w-auto">
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Zillennial+Coffee+Cafe+Atif+Vihar+Uattardhona+Lucknow"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-sheen inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#28130B] px-5 py-2.5 text-[11px] font-semibold tracking-[0.1em] text-[#F6EFE4] uppercase transition-colors hover:bg-[#C4894D] hover:text-[#140905] sm:flex-initial"
+            >
+              <span>Review BBD Univ.</span>
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+            <a
+              href={BRANCHES[1].directionsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border border-[#28130B]/25 bg-[#F6EFE4] px-5 py-2.5 text-[11px] font-semibold tracking-[0.1em] text-[#28130B] uppercase transition-colors hover:border-[#C4894D] hover:bg-[#C4894D] hover:text-[#140905] sm:flex-initial"
+            >
+              <span>Review Jankipuram</span>
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   );
